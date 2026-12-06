@@ -52,7 +52,6 @@ def scan():
         ssid = ssid.replace("\\:", ":")
         if ssid: best[ssid] = max(best.get(ssid, 0), int(sig or 0))
     NETS = [s for s, _ in sorted(best.items(), key=lambda x: -x[1])]
-
 def start_hotspot():
     scan()
     sh("nmcli", "con", "delete", HOTSPOT)
@@ -127,23 +126,28 @@ def fetch_lyrics(tr):
     except Exception as e: print("lyrics:", e)
     return []
 
-NOW = {"track": None, "lyrics": [], "lyr_state": "none", "playing": False, "progress": 0, "t": 0}
+# "polled" = the poller has completed at least one successful Spotify check since startup
+NOW = {"track": None, "lyrics": [], "lyr_state": "none", "playing": False, "progress": 0, "t": 0, "polled": False}
 def load_lyrics(tr):
     NOW["lyr_state"] = "loading"; l = fetch_lyrics(tr)
     if NOW["track"] and NOW["track"]["id"] == tr["id"]:
         NOW["lyrics"] = l; NOW["lyr_state"] = "ok" if l else "none"
 
 def poller():
+    first = True
     while True:
-        time.sleep(2)
+        if not first: time.sleep(2)   # check immediately on startup, then every 2 s
+        first = False
         try:
             tok = access() if online() else None
-            if not tok: continue
+            if not tok:
+                time.sleep(1); first = True; continue   # not ready yet: retry quickly, then poll at once when it is
             t0 = time.time()
             r = requests.get("https://api.spotify.com/v1/me/player/currently-playing",
                              headers={"Authorization": "Bearer " + tok}, timeout=8)
             if r.status_code == 401: ST["expires"] = 0; continue
             if r.status_code == 429: time.sleep(int(r.headers.get("Retry-After", 5))); continue
+            NOW["polled"] = True
             j = r.json() if r.status_code == 200 else None
             if not j or not j.get("item") or j.get("currently_playing_type") != "track":
                 NOW.update(track=None, lyrics=[], playing=False, lyr_state="none"); continue
@@ -190,7 +194,8 @@ def api_now():
         steps = [{"title": "Connect your Spotify", "text": f"Phone on \"{active_conn()}\" Wi-Fi, then scan", "qr": f"http://{ip}/login"}]
     pos = NOW["progress"] + ((time.time() - NOW["t"]) * 1000 if NOW["playing"] else 0)
     return jsonify(stage=stage, steps=steps, track=NOW["track"], lyrics=NOW["lyrics"], lyr_state=NOW["lyr_state"],
-                   playing=NOW["playing"], pos_ms=pos, offset_ms=ST.get("offset", 0), remote_qr=f"http://{ip}/remote")
+                   playing=NOW["playing"], pos_ms=pos, offset_ms=ST.get("offset", 0), polled=NOW["polled"],
+                   remote_qr=f"http://{ip}/remote")
 
 @app.get("/setup")
 def setup():
