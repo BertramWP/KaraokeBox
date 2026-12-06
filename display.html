@@ -61,7 +61,7 @@ function render(){
   const t=S.track;
   if(!t){
     $("title").textContent="Karaoke Box";$("artist").textContent="Play a song on Spotify";
-    $("art").style.backgroundImage="";curId=null;lastIdx=-2;
+    $("art").style.backgroundImage="https://raw.githubusercontent.com/BertramWP/KaraokeBox/refs/heads/Static/logo.png";curId=null;lastIdx=-2;
     $("l-cur").className="line msg";$("l-cur").textContent="♪ Waiting for music…";
     ["l-prev","l-next","l-next2"].forEach(i=>$(i).textContent="");$("fill").style.width="0";
     return;
