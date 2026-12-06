@@ -1,5 +1,0 @@
-{
-  "spotify_client_id": "PASTE_YOUR_SPOTIFY_CLIENT_ID",
-  "relay_url": "https://YOURNAME.github.io/karaoke-box/relay.html",
-  "wifi_iface": "wlan0"
-}
