@@ -26,22 +26,20 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;align-item
 #l-cur.pulse{animation:pop .35s ease}@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:scale(1);opacity:1}}
 #l-cur.msg{color:rgba(255,255,255,.5);background:none;-webkit-background-clip:initial;font-size:4vh}
 footer{height:5vh;display:flex;align-items:center}
-#bar{flex:1;height:.6vh;background:rgba(255,255,255,.15);border-radius:1vh;overflow:hidden}
+#bar{flex:1;margin-left:16vw;height:.6vh;background:rgba(255,255,255,.15);border-radius:1vh;overflow:hidden}
 #bar i{display:block;height:100%;width:0;background:var(--sung)}
 #rq{position:fixed;right:3vw;bottom:3vh;text-align:center;font-size:1.6vh;opacity:0;transition:opacity .6s}
 #rq.show{opacity:.9}#rq img{width:12vh;border-radius:1vh;display:block;margin-bottom:.6vh}
 .btn{display:block;background:#ffd23f;color:#111;font-weight:800;font-size:3vh;padding:2vh 2vw;border-radius:5vh;text-decoration:none}body{cursor:default}</style></head><body>
 <div id="bg"></div><div id="shade"></div>
 <div id="pair" class="view">
-  <h1>🎤 Karaoke Box</h1><div class="sub" id="psub">Starting up…</div><div id="cards"></div>
-<center>
-  </div>
-  <div id="kar" class="view">
-  <header><div id="art"></div><div><div id="title"></div><div id="artist"></div></div></header>
-  <main><div class="line" id="l-prev"></div><div class="line" id="l-cur"></div><div class="line" id="l-next"></div><div class="line" id="l-next2"></div></main>
-  <footer><div id="bar"><i id="fill"></i></div><div id="off" style="margin-left:2vw;font-size:1.7vh;opacity:.55;min-width:14vw;text-align:right"></div></footer>
-  </div>
-</center>
+<h1>🎤 Karaoke Box</h1><div class="sub" id="psub">Starting up…</div><div id="cards"></div>
+</div>
+<div id="kar" class="view">
+<header><div id="art"></div><div><div id="title"></div><div id="artist"></div></div></header>
+<main><div class="line" id="l-prev"></div><div class="line" id="l-cur"></div><div class="line" id="l-next"></div><div class="line" id="l-next2"></div></main>
+<footer><div id="bar"><i id="fill"></i></div><div id="off" style="margin-left:2vw;font-size:1.7vh;opacity:.55;min-width:14vw;text-align:right"></div></footer>
+</div>
 
 <script>
 const $=id=>document.getElementById(id);
