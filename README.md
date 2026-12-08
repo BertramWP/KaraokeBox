@@ -60,7 +60,7 @@ Spotify requires an `https` redirect URI, so publish `relay/relay.html` with Git
 2. That full URL is your `relay_url`.
 
 (If you're lazy you can use the relay i host on this page)
-https://bertramWP.github.com/KaraokeBox/relay/relay.html
+[My Relay URL](https://bertramwp.github.io/KaraokeBox/relay/relay.html)
 
 ### 3. Configure the box
 
